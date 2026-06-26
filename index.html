@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikas Sen — Full Stack Developer</title>
+
+  <!-- Google Fonts: Inter for body, clean and professional -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tabler Icons for UI icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css" />
+
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background-color: #f4f6f9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ============================================================
+       LAYOUT WRAPPER
+       Max width container centered on page
+    ============================================================ */
+    .portfolio {
+      max-width: 820px;
+      margin: 40px auto;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ============================================================
+       HERO SECTION
+       Dark navy gradient with name, role, tagline, skill badges
+    ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, #0a1628 0%, #0f2d5e 60%, #1a4a8a 100%);
+      padding: 56px 48px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative circle accents in hero background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(56, 139, 245, 0.12);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: 20px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(56, 139, 245, 0.07);
+    }
+
+    /* Avatar initials circle */
+    .hero-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a5dba, #3b8cf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 20px;
+      border: 2.5px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-name {
+      font-size: 30px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-role {
+      font-size: 15px;
+      color: #7ab3f5;
+      font-weight: 400;
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.7;
+      max-width: 500px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Tech stack badge pills in hero */
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.09);
+      border: 0.5px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px;
+      padding: 4px 13px;
+      border-radius: 20px;
+      font-weight: 400;
+    }
+
+    /* ============================================================
+       SECTION BASE STYLES
+       All sections share padding and divider border
+    ============================================================ */
+    .section {
+      padding: 36px 48px;
+      border-bottom: 1px solid #e8ecf0;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    /* Section heading label — small uppercase blue text */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #185fa5;
+      margin-bottom: 22px;
+    }
+
+    /* ============================================================
+       SKILLS SECTION
+       Responsive grid of skill category cards
+    ============================================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-card {
+      background: #f7f9fc;
+      border: 1px solid #e4e9f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .skill-card-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 7px;
+    }
+
+    .skill-card-items {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       PROJECTS SECTION
+       Stack of project cards with tags, stack pills, links
+    ============================================================ */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .proj-card {
+      background: #f7f9fc;
+      border: 1px solid #e4e9f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: border-color 0.18s ease;
+    }
+
+    .proj-card:hover {
+      border-color: #378add;
+    }
+
+    /* Project card top row: name + category tag */
+    .proj-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .proj-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .proj-year {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* Category tag pill */
+    .proj-tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 11px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Tag color variants */
+    .tag-company  { background: #e9f5e1; color: #2d6a1a; }
+    .tag-personal { background: #e6f1fb; color: #0c447c; }
+    .tag-freelance{ background: #eeecfe; color: #3c3489; }
+
+    .proj-desc {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    /* Tech stack pill row */
+    .proj-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stack-pill {
+      font-size: 11px;
+      background: #ffffff;
+      border: 1px solid #dce3ed;
+      border-radius: 4px;
+      padding: 2px 9px;
+      color: #4b5563;
+    }
+
+    /* Live link row below stack pills */
+    .proj-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #185fa5;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .proj-link:hover {
+      color: #378add;
+    }
+
+    /* ============================================================
+       SUB-SYSTEMS TOGGLE (inside HTSG project card)
+       Collapsible section showing child modules
+    ============================================================ */
+    .toggle-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: #185fa5;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 13px;
+      padding: 0;
+      transition: color 0.15s;
+    }
+
+    .toggle-btn:hover {
+      color: #378add;
+    }
+
+    /* Hidden by default, toggled by JS */
+    .submodules-wrap {
+      display: none;
+    }
+
+    .submodules {
+      margin-top: 14px;
+      border-top: 1px solid #e4e9f0;
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Each sub-module card with left blue accent border */
+    .submodule {
+      background: #ffffff;
+      border: 1px solid #e4e9f0;
+      border-left: 3px solid #185fa5;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .submodule-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+
+    .submodule-desc {
+      font-size: 12px;
+      color: #4b5563;
+      line-height: 1.55;
+    }
+
+    .submodule-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .submodule-pill {
+      font-size: 11px;
+      background: #f7f9fc;
+      border: 1px solid #dce3ed;
+      border-radius: 4px;
+      padding: 1px 7px;
+      color: #64748b;
+    }
+
+    /* Small link inside submodule */
+    .submodule-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #185fa5;
+      font-weight: 500;
+      margin-top: 8px;
+      transition: color 0.15s;
+    }
+
+    .submodule-link:hover {
+      color: #378add;
+    }
+
+    /* ============================================================
+       EXPERIENCE SECTION
+       Vertical timeline with dot + line connector
+    ============================================================ */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exp-item {
+      display: flex;
+      gap: 18px;
+    }
+
+    /* Left column: dot and vertical line */
+    .exp-timeline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .exp-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #185fa5;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .exp-line {
+      width: 1px;
+      background: #dce3ed;
+      flex: 1;
+      margin-top: 5px;
+    }
+
+    /* Right column: content */
+    .exp-body {
+      padding-bottom: 28px;
+      flex: 1;
+    }
+
+    /* Last item has no bottom padding and no line */
+    .exp-item:last-child .exp-body {
+      padding-bottom: 0;
+    }
+
+    .exp-item:last-child .exp-line {
+      display: none;
+    }
+
+    .exp-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 2px;
+    }
+
+    .exp-company {
+      font-size: 13px;
+      color: #185fa5;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    /* Bullet list of responsibilities */
+    .exp-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-bullets li {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.65;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    /* Custom triangle bullet */
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      top: 2px;
+      color: #378add;
+      font-size: 10px;
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+       Grid of clickable contact cards
+    ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: #f7f9fc;
+      border: 1px solid #e4e9f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: #1a1a1a;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .contact-card:hover {
+      border-color: #378add;
+      background: #edf4fd;
+    }
+
+    /* Square icon container */
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #ddeaf9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #185fa5;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .contact-value {
+      font-size: 13px;
+      color: #1a1a1a;
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    /* ============================================================
+       FOOTER
+       Minimal bottom strip
+    ============================================================ */
+    .footer {
+      text-align: center;
+      padding: 20px 48px;
+      font-size: 12px;
+      color: #94a3b8;
+      background: #f7f9fc;
+      border-top: 1px solid #e8ecf0;
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE (max 600px)
+    ============================================================ */
+    @media (max-width: 600px) {
+      .portfolio {
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .hero {
+        padding: 40px 24px 36px;
+      }
+
+      .section {
+        padding: 28px 24px;
+      }
+
+      .hero-name {
+        font-size: 24px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .proj-header {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer {
+        padding: 16px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       MAIN PORTFOLIO WRAPPER
+  ============================================================ -->
+  <main class="portfolio" role="main">
+
+    <!-- ============================================================
+         HERO — Name, role, tagline, tech badges
+    ============================================================ -->
+    <header class="hero">
+      <div class="hero-avatar" aria-hidden="true">VS</div>
+      <h1 class="hero-name">Vikas Sen</h1>
+      <p class="hero-role">Full Stack Developer</p>
+      <p class="hero-tagline">
+        Building dynamic web applications and scalable backend systems —
+        from PHP-powered platforms to Node.js APIs and mobile-ready frontends.
+      </p>
+      <div class="hero-badges" aria-label="Tech stack">
+        <span class="hero-badge">PHP</span>
+        <span class="hero-badge">Node.js</span>
+        <span class="hero-badge">Express.js</span>
+        <span class="hero-badge">React</span>
+        <span class="hero-badge">MySQL</span>
+        <span class="hero-badge">REST APIs</span>
+        <span class="hero-badge">JavaScript</span>
+        <span class="hero-badge">Knex.js</span>
+        <span class="hero-badge">WordPress</span>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         SKILLS — Categorised skill cards
+    ============================================================ -->
+    <section class="section" aria-labelledby="skills-heading">
+      <p class="section-label" id="skills-heading">Skills</p>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <div class="skill-card-label">Frontend</div>
+          <div class="skill-card-items">HTML, CSS, Bootstrap, JavaScript, React, Angular</div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-label">Backend</div>
+          <div class="skill-card-items">PHP, Node.js, Express.js, Knex.js, REST APIs, Wappler</div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-label">Database</div>
+          <div class="skill-card-items">MySQL, MariaDB, Knex query builder, advanced SQL joins</div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-label">Integrations</div>
+          <div class="skill-card-items">HERE Maps API, Bitly API, ExcelJS, PDFKit, Argon2</div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-label">CMS & Platforms</div>
+          <div class="skill-card-items">WordPress, WooCommerce, Wix</div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-label">Other</div>
+          <div class="skill-card-items">Android WebView, admin panels, ERP/CRM, reporting dashboards</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS — All projects with tags, stack pills, links
+    ============================================================ -->
+    <section class="section" aria-labelledby="projects-heading">
+      <p class="section-label" id="projects-heading">Projects</p>
+      <div class="projects-list">
+
+        <!-- PROJECT 1: HTSG Survey (with collapsible sub-systems) -->
+        <article class="proj-card">
+          <div class="proj-header">
+            <div>
+              <div class="proj-name">HTSG Survey Management System</div>
+              <div class="proj-year">2023 – Present</div>
+            </div>
+            <span class="proj-tag tag-company">Current Company</span>
+          </div>
+          <p class="proj-desc">
+            End-to-end internal survey platform with modules for leads, qualification, goals,
+            participants, incentives, appointments, users, and projects. Includes an external
+            mobile-friendly portal. Worked on both frontend and backend across all modules.
+          </p>
+          <div class="proj-stack">
+            <span class="stack-pill">Node.js</span>
+            <span class="stack-pill">MySQL</span>
+            <span class="stack-pill">JavaScript</span>
+            <span class="stack-pill">Bootstrap</span>
+            <span class="stack-pill">REST APIs</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://hhts-global.etc-research.com/login" target="_blank" rel="noopener">
+              <i class="ti ti-external-link" aria-hidden="true"></i> View project
+            </a>
+          </div>
+
+          <!-- Toggle button to show/hide sub-systems -->
+          <button
+            class="toggle-btn"
+            onclick="toggleSubmodules(this)"
+            aria-expanded="false"
+            aria-controls="htsg-submodules"
+          >
+            <i class="ti ti-chevron-down" aria-hidden="true" style="font-size:14px"></i>
+            <span>Show sub-systems (3)</span>
+          </button>
+
+          <!-- Sub-systems (hidden by default) -->
+          <div class="submodules-wrap" id="htsg-submodules">
+            <div class="submodules">
+
+              <!-- Sub 1: Referral -->
+              <div class="submodule">
+                <div class="submodule-name">Referral Incentive Management System</div>
+                <p class="submodule-desc">
+                  Tracks referrals and manages incentive payouts with workflow automation.
+                  Built independently — handled full backend and frontend integration.
+                </p>
+                <div class="submodule-stack">
+                  <span class="submodule-pill">Node.js</span>
+                  <span class="submodule-pill">Knex.js</span>
+                  <span class="submodule-pill">MySQL</span>
+                  <span class="submodule-pill">Angular</span>
+                </div>
+              </div>
+
+              <!-- Sub 2: AppWV Mobile -->
+              <div class="submodule">
+                <div class="submodule-name">AppWV Mobile Survey Platform</div>
+                <p class="submodule-desc">
+                  Mobile-based survey platform with dynamic form workflows and data capture via WebView.
+                  Built end-to-end including specifications, flow diagrams, and API development.
+                </p>
+                <div class="submodule-stack">
+                  <span class="submodule-pill">Node.js</span>
+                  <span class="submodule-pill">MySQL</span>
+                  <span class="submodule-pill">Knex.js</span>
+                  <span class="submodule-pill">Wappler</span>
+                  <span class="submodule-pill">Android WebView</span>
+                </div>
+              </div>
+
+              <!-- Sub 3: Philly Wix -->
+              <div class="submodule">
+                <div class="submodule-name">Greater Philly Travel Survey — Wix Integration</div>
+                <p class="submodule-desc">
+                  Signup form built inside a client's Wix website with a custom API to pipe
+                  form submissions directly into the HTSG internal survey tool.
+                </p>
+                <div class="submodule-stack">
+                  <span class="submodule-pill">Wix</span>
+                  <span class="submodule-pill">REST API</span>
+                  <span class="submodule-pill">Node.js</span>
+                </div>
+                <a class="submodule-link" href="https://www.greaterphillytravelsurvey.com/signup" target="_blank" rel="noopener">
+                  <i class="ti ti-external-link" aria-hidden="true"></i> View signup form
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: Pump Performance -->
+        <article class="proj-card">
+          <div class="proj-header">
+            <div>
+              <div class="proj-name">Pump Performance Report Automation</div>
+              <div class="proj-year">2024</div>
+            </div>
+            <span class="proj-tag tag-company">Current Company</span>
+          </div>
+          <p class="proj-desc">
+            Auto-generates Excel pump performance reports from database data. Selects the
+            highest-flow hourly readings, calculates efficiency, avoids duplicate entries,
+            retries failed exports, and maintains detailed logs.
+          </p>
+          <div class="proj-stack">
+            <span class="stack-pill">React</span>
+            <span class="stack-pill">Node.js</span>
+            <span class="stack-pill">MySQL</span>
+            <span class="stack-pill">ExcelJS</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://pb.tapl.co.in/login/" target="_blank" rel="noopener">
+              <i class="ti ti-external-link" aria-hidden="true"></i> View project
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 3: Stitching Masters -->
+        <article class="proj-card">
+          <div class="proj-header">
+            <div>
+              <div class="proj-name">Stitching Masters</div>
+              <div class="proj-year">2022</div>
+            </div>
+            <span class="proj-tag tag-personal">Personal</span>
+          </div>
+          <p class="proj-desc">
+            Dynamic, mobile-friendly web platform for a stitching business with a PHP backend
+            and a custom admin panel for full website management. Also includes a separate
+            WooCommerce-based ecommerce store (2025).
+          </p>
+          <div class="proj-stack">
+            <span class="stack-pill">PHP</span>
+            <span class="stack-pill">WordPress</span>
+            <span class="stack-pill">WooCommerce</span>
+            <span class="stack-pill">Admin Panel</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://stitchingmasters.com/" target="_blank" rel="noopener">
+              <i class="ti ti-external-link" aria-hidden="true"></i> Main site
+            </a>
+            <a class="proj-link" href="https://store.stitchingmasters.com/" target="_blank" rel="noopener">
+              <i class="ti ti-external-link" aria-hidden="true"></i> Store
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 4: Sadguru School -->
+        <article class="proj-card">
+          <div class="proj-header">
+            <div>
+              <div class="proj-name">Sadguru School</div>
+              <div class="proj-year">2026</div>
+            </div>
+            <span class="proj-tag tag-personal">Personal</span>
+          </div>
+          <p class="proj-desc">
+            Educational website for school information and outreach — dynamic site with a PHP
+            backend and an admin panel for content management. Currently under development.
+          </p>
+          <div class="proj-stack">
+            <span class="stack-pill">PHP</span>
+            <span class="stack-pill">Admin Panel</span>
+            <span class="stack-pill">Dynamic CMS</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://www.sadguru-school.com/demo" target="_blank" rel="noopener">
+              <i class="ti ti-external-link" aria-hidden="true"></i> sadguru-school.com
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 5: Nevik Technology -->
+        <article class="proj-card">
+          <div class="proj-header">
+            <div>
+              <div class="proj-name">Nevik Technology</div>
+              <div class="proj-year">2026</div>
+            </div>
+            <span class="proj-tag tag-personal">Personal</span>
+          </div>
+          <p class="proj-desc">
+            Company website for a tech startup — under active development.
+          </p>
+          <div class="proj-stack">
+            <span class="stack-pill">WordPress</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://neviktechnology.com/" target="_blank" rel="noopener">
+              <i class="ti ti-external-link" aria-hidden="true"></i> neviktechnology.com
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 6: SVE Weighing -->
+        <article class="proj-card">
+          <div class="proj-header">
+            <div>
+              <div class="proj-name">Shri Vishwakarma Enterprises</div>
+            </div>
+            <span class="proj-tag tag-freelance">Freelance</span>
+          </div>
+          <p class="proj-desc">
+            Static WordPress website for a local weighing solutions company in Vadodara.
+          </p>
+          <div class="proj-stack">
+            <span class="stack-pill">WordPress</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://www.sveweighing.com/" target="_blank" rel="noopener">
+              <i class="ti ti-external-link" aria-hidden="true"></i> sveweighing.com
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 7: Giriraj & Acube -->
+        <article class="proj-card">
+          <div class="proj-header">
+            <div>
+              <div class="proj-name">Giriraj Tractors & Acube Pumps</div>
+            </div>
+            <span class="proj-tag tag-freelance">Freelance</span>
+          </div>
+          <p class="proj-desc">
+            Two static WordPress websites built under RK Infotech, Rajkot — for a tractor
+            dealership and a pump manufacturer.
+          </p>
+          <div class="proj-stack">
+            <span class="stack-pill">WordPress</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://www.girirajtractors.com/" target="_blank" rel="noopener">
+              <i class="ti ti-external-link" aria-hidden="true"></i> girirajtractors.com
+            </a>
+            <a class="proj-link" href="https://www.acubepumps.com/" target="_blank" rel="noopener">
+              <i class="ti ti-external-link" aria-hidden="true"></i> acubepumps.com
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXPERIENCE — Vertical timeline of work history
+    ============================================================ -->
+    <section class="section" aria-labelledby="experience-heading">
+      <p class="section-label" id="experience-heading">Experience</p>
+      <ul class="exp-list">
+
+        <!-- Job 1: Adroit Infosol -->
+        <li class="exp-item">
+          <div class="exp-timeline">
+            <div class="exp-dot"></div>
+            <div class="exp-line"></div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-title">Web Developer</div>
+            <div class="exp-company">Adroit Infosol &nbsp;·&nbsp; Vadodara, Gujarat &nbsp;·&nbsp; Apr 2023 – Present</div>
+            <ul class="exp-bullets">
+              <li>Developed enterprise ERP &amp; CRM applications using Node.js, Express.js, and React.js</li>
+              <li>Built dynamic survey engines, user onboarding flows, and referral/incentive systems with complex workflows</li>
+              <li>Integrated REST APIs, HERE Maps API, Bitly API, ExcelJS, PDFKit, and Argon2 into production systems</li>
+              <li>Designed and optimized MySQL/MariaDB databases using Knex.js with advanced SQL joins</li>
+              <li>Developed Android WebView applications with native-to-web JavaScript bridge communication</li>
+              <li>Created admin panels, user management systems, and data-driven reporting dashboards</li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- Job 2: Cues Technologies -->
+        <li class="exp-item">
+          <div class="exp-timeline">
+            <div class="exp-dot"></div>
+            <div class="exp-line"></div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-title">Support Desk &amp; Software Tester</div>
+            <div class="exp-company">Cues Technologies &nbsp;·&nbsp; Los Angeles, USA</div>
+            <ul class="exp-bullets">
+              <li>Provided technical support and resolved software issues across multiple client product lines</li>
+              <li>Performed functional, regression, and integration testing to ensure software quality</li>
+              <li>Documented bugs and test cases; collaborated with developers to track and verify resolutions</li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- Job 3: Scrupulous Technology -->
+        <li class="exp-item">
+          <div class="exp-timeline">
+            <div class="exp-dot"></div>
+            <div class="exp-line"></div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-title">Junior PHP Developer</div>
+            <div class="exp-company">Scrupulous Technology &nbsp;·&nbsp; Vadodara, Gujarat</div>
+            <ul class="exp-bullets">
+              <li>Developed and maintained PHP-based web applications with MySQL database integration</li>
+              <li>Implemented frontend layouts using HTML5/CSS3 and participated in code reviews and deployments</li>
+            </ul>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         CONTACT — Phone, Email, LinkedIn cards
+    ============================================================ -->
+    <section class="section" aria-labelledby="contact-heading">
+      <p class="section-label" id="contact-heading">Get in touch</p>
+      <div class="contact-grid">
+
+        <a class="contact-card" href="tel:+919174628712" aria-label="Call Vikas Sen">
+          <div class="contact-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+          <div>
+            <div class="contact-label">Mobile</div>
+            <div class="contact-value">+91 91746 28712</div>
+          </div>
+        </a>
+
+        <a class="contact-card" href="mailto:vikassen6899@gmail.com" aria-label="Email Vikas Sen">
+          <div class="contact-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">vikassen6899@gmail.com</div>
+          </div>
+        </a>
+
+        <a class="contact-card" href="https://www.linkedin.com/in/vikas-sen" target="_blank" rel="noopener" aria-label="Vikas Sen on LinkedIn">
+          <div class="contact-icon"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value">linkedin.com/in/vikas-sen</div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer class="footer">
+      <p>© 2026 Vikas Sen &nbsp;·&nbsp; Full Stack Developer &nbsp;·&nbsp; Vadodara, Gujarat</p>
+    </footer>
+
+  </main>
+
+  <!-- ============================================================
+       JAVASCRIPT — Sub-systems toggle for HTSG project card
+  ============================================================ -->
+  <script>
+    /**
+     * toggleSubmodules
+     * Toggles the visibility of sub-module cards inside a project card.
+     * Updates button text, icon direction, and aria-expanded attribute.
+     *
+     * @param {HTMLButtonElement} btn - The toggle button that was clicked
+     */
+    function toggleSubmodules(btn) {
+      // Find the sibling submodules wrapper div
+      const wrap = btn.nextElementSibling;
+
+      // Check current state
+      const isOpen = wrap.style.display === 'block';
+
+      // Toggle display
+      wrap.style.display = isOpen ? 'none' : 'block';
+
+      // Update aria-expanded for accessibility
+      btn.setAttribute('aria-expanded', String(!isOpen));
+
+      // Swap chevron icon direction
+      const icon = btn.querySelector('i');
+      icon.className = isOpen ? 'ti ti-chevron-down' : 'ti ti-chevron-up';
+      icon.style.fontSize = '14px';
+
+      // Update button label text
+      const label = btn.querySelector('span');
+      label.textContent = isOpen ? 'Show sub-systems (3)' : 'Hide sub-systems';
+    }
+  </script>
+
+</body>
+</html>
